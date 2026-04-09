@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menü — Siyah Beyaz Café</title>
+  <meta name="description" content="Siyah Beyaz Café - Menü sayfası. Türkiye'nin en iyi menü deneyimi için bizi tercih edin.">
+  <style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+:root{--p:#8B1A1A;--s:#D4AF37;--bg:#FFF8F0;--tx:#2C1810;--card:#FFFFFF;--fh:'Playfair Display',serif;--fb:'Lato',sans-serif;--r:12px;--sh:0 4px 24px rgba(0,0,0,0.08);--t:all .3s ease;--mw:1200px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+img{max-width:100%;height:auto;display:block;object-fit:cover}a{text-decoration:none;color:inherit}ul{list-style:none}html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--tx);background:var(--bg);line-height:1.7;font-size:16px}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.3}
+h1{font-size:clamp(2rem,5vw,3.5rem)}h2{font-size:clamp(1.6rem,3vw,2.4rem)}h3{font-size:clamp(1.1rem,2vw,1.5rem)}
+/* Layout */
+.container{max-width:var(--mw);margin:0 auto;padding:0 24px}
+.section{padding:80px 0}.section-sm{padding:48px 0}
+.section-title{font-family:var(--fh);font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:12px}
+.section-subtitle{color:#2C181099;font-size:1.05rem;margin-bottom:48px;max-width:600px}
+.text-center{text-align:center}.text-center .section-subtitle{margin-inline:auto}
+.divider{width:56px;height:4px;background:var(--s);border-radius:2px;margin:0 auto 24px}
+.divider-left{width:56px;height:4px;background:var(--s);border-radius:2px;margin-bottom:20px}
+/* Grid */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+/* Cards */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:var(--t)}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,0.12)}
+.card-img{width:100%;height:220px;object-fit:cover}
+.card-body{padding:24px}
+.card-title{font-family:var(--fh);font-size:1.15rem;margin-bottom:10px}
+.card-text{color:#2C181099;font-size:.93rem;line-height:1.65}
+.card-price{font-size:1.25rem;font-weight:700;color:var(--p);margin-top:12px}
+.card-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--s);color:#fff;margin-bottom:10px}
+.card-footer{padding:16px 24px;border-top:1px solid #2C181012;display:flex;align-items:center;justify-content:space-between}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:var(--r);font-size:.97rem;font-weight:600;cursor:pointer;transition:var(--t);border:2px solid transparent;font-family:var(--fb)}
+.btn-primary{background:var(--p);color:#fff;border-color:var(--p)}.btn-primary:hover{background:transparent;color:var(--p)}
+.btn-outline{background:transparent;color:var(--p);border-color:var(--p)}.btn-outline:hover{background:var(--p);color:#fff}
+.btn-secondary{background:var(--s);color:#fff;border-color:var(--s)}.btn-secondary:hover{opacity:.88}
+.btn-white{background:#fff;color:var(--p);border-color:#fff}.btn-white:hover{background:transparent;color:#fff}
+.btn-lg{padding:16px 36px;font-size:1.05rem}.btn-sm{padding:8px 18px;font-size:.85rem}
+.btn-group{display:flex;gap:14px;flex-wrap:wrap}
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:1000;background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:var(--t)}
+.nav-container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-brand{font-family:var(--fh);font-size:1.5rem;font-weight:700;color:var(--p)}
+.nav-menu{display:flex;align-items:center;gap:4px}
+.nav-link{padding:8px 15px;border-radius:8px;font-weight:500;font-size:.92rem;transition:var(--t)}
+.nav-link:hover,.nav-link.active{background:#8B1A1A1a;color:var(--p)}.nav-link.active{font-weight:700}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+.hamburger span{display:block;width:25px;height:2.5px;background:var(--tx);border-radius:2px;transition:var(--t)}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5.5px)}
+.hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5.5px)}
+/* Hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.60) 0%,rgba(0,0,0,0.38) 60%,rgba(0,0,0,0.25) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;color:#fff;max-width:700px}
+.hero-content h1{color:#fff;margin-bottom:20px}
+.hero-content p{font-size:1.15rem;opacity:.9;margin-bottom:36px;line-height:1.75}
+.hero-mini{min-height:38vh;background:linear-gradient(135deg,#8B1A1A,#8B1A1Acc)}
+.hero-mini .hero-content{text-align:center;max-width:800px;margin:0 auto}
+/* Sections */
+.section-dark{background:#8B1A1A;color:#fff}
+.section-dark .section-title,.section-dark h2,.section-dark h3{color:#fff}
+.section-dark .section-subtitle{color:rgba(255,255,255,.75)}
+.section-light{background:#fff}
+.section-accent{background:linear-gradient(135deg,#8B1A1A0d,#D4AF3718)}
+/* Feature Cards */
+.feature-card{text-align:center;padding:36px 24px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);transition:var(--t)}
+.feature-card:hover{transform:translateY(-4px)}
+.feature-icon{width:68px;height:68px;border-radius:18px;background:#8B1A1A15;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.9rem;transition:var(--t)}
+.feature-card:hover .feature-icon{background:var(--p);color:#fff}
+.feature-card h3{margin-bottom:12px}
+.feature-card p{color:#2C181099;font-size:.93rem}
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;padding:40px 0}
+.stat-number{font-family:var(--fh);font-size:2.8rem;font-weight:700;color:var(--p);display:block;line-height:1}
+.stat-label{color:#2C181099;font-size:.88rem;margin-top:8px}
+/* Forms */
+.form-group{margin-bottom:22px}
+.form-label{display:block;font-weight:600;margin-bottom:8px;font-size:.93rem}
+.form-control{width:100%;padding:13px 16px;border:2px solid #2C18101a;border-radius:var(--r);font-family:var(--fb);font-size:.97rem;color:var(--tx);background:#fff;transition:var(--t)}
+.form-control:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px #8B1A1A20}
+select.form-control{cursor:pointer}textarea.form-control{resize:vertical;min-height:130px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* Team */
+.team-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:var(--t)}
+.team-card:hover{transform:translateY(-5px)}
+.team-img{width:100%;height:290px;object-fit:cover;object-position:top}
+.team-body{padding:22px;text-align:center}
+.team-name{font-family:var(--fh);font-size:1.2rem;margin-bottom:6px}
+.team-role{color:var(--s);font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.5px}
+.team-bio{color:#2C181088;font-size:.88rem;margin-top:10px;line-height:1.6}
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-item{border-radius:var(--r);overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gallery-item:hover img{transform:scale(1.07)}
+.gallery-overlay{position:absolute;inset:0;background:#8B1A1A85;opacity:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;transition:var(--t)}
+.gallery-item:hover .gallery-overlay{opacity:1}
+/* Accordion */
+.accordion-item{border:2px solid #2C181012;border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.accordion-header{padding:18px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;background:var(--card);transition:var(--t);font-size:.97rem}
+.accordion-header:hover{background:#8B1A1A08}.accordion-icon{font-size:1.3rem;transition:var(--t);flex-shrink:0}
+.accordion-item.active .accordion-icon{transform:rotate(45deg);color:var(--p)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;color:#2C181099;line-height:1.7}
+.accordion-body.open{max-height:400px;padding:16px 24px 24px}
+/* Testimonials */
+.testimonial{background:var(--card);border-radius:var(--r);padding:30px;box-shadow:var(--sh)}
+.testimonial-text{font-size:1rem;line-height:1.75;font-style:italic;margin-bottom:20px;color:var(--tx)}
+.testimonial-stars{color:var(--s);font-size:1.1rem;margin-bottom:12px}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.testimonial-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #8B1A1A30}
+.testimonial-name{font-weight:700;font-size:.93rem}.testimonial-job{color:#2C181088;font-size:.82rem}
+/* Pricing */
+.pricing-card{border-radius:var(--r);padding:40px 32px;box-shadow:var(--sh);background:var(--card);text-align:center;position:relative;transition:var(--t)}
+.pricing-card:hover{transform:translateY(-4px)}
+.pricing-card.featured{background:var(--p);color:#fff;transform:scale(1.04)}
+.pricing-card.featured h3,.pricing-card.featured p,.pricing-card.featured li{color:#fff}
+.pricing-price{font-family:var(--fh);font-size:2.8rem;font-weight:700;color:var(--p);margin:18px 0}
+.pricing-card.featured .pricing-price{color:#fff}
+.pricing-features{margin:22px 0;text-align:left}
+.pricing-features li{padding:9px 0;border-bottom:1px solid #2C181010;display:flex;align-items:center;gap:10px;font-size:.92rem}
+.pricing-features li::before{content:'✓';color:var(--s);font-weight:700;flex-shrink:0}
+.pricing-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--s);color:#fff;padding:4px 18px;border-radius:20px;font-size:.78rem;font-weight:700;white-space:nowrap}
+/* CTA Banner */
+.cta-banner{background:linear-gradient(135deg,var(--p),#8B1A1Acc);padding:80px 0;text-align:center;color:#fff}
+.cta-banner h2{color:#fff;margin-bottom:14px}.cta-banner p{color:rgba(255,255,255,.85);margin-bottom:34px;font-size:1.1rem}
+/* Tags */
+.tag{display:inline-block;padding:4px 13px;border-radius:20px;font-size:.78rem;font-weight:600;background:#8B1A1A15;color:var(--p);margin:3px}
+.tag-secondary{background:#D4AF3720;color:var(--s)}
+/* Table */
+.table-clean{width:100%;border-collapse:collapse}
+.table-clean td,.table-clean th{padding:12px 16px;border-bottom:1px solid #2C181012;font-size:.93rem}
+.table-clean th{font-weight:700;color:var(--p);text-align:left}
+/* Map */
+.map-container{border-radius:var(--r);overflow:hidden;height:340px}
+.map-container iframe{width:100%;height:100%;border:0}
+/* Info Cards */
+.info-card{display:flex;align-items:flex-start;gap:16px;padding:20px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+.info-icon{width:48px;height:48px;border-radius:12px;background:#8B1A1A15;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.info-label{font-size:.82rem;color:#2C181088;margin-bottom:4px}
+.info-value{font-weight:600;font-size:.97rem}
+/* Footer */
+.footer{background:#0d1117;color:rgba(255,255,255,.8);padding:60px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand{font-family:var(--fh);font-size:1.7rem;font-weight:700;color:#fff;margin-bottom:12px}
+.footer-desc{font-size:.88rem;opacity:.65;line-height:1.75;max-width:280px}
+.footer-heading{font-weight:700;color:#fff;margin-bottom:16px;font-size:.95rem}
+.footer-nav a{display:block;color:rgba(255,255,255,.55);font-size:.88rem;margin-bottom:10px;transition:var(--t)}
+.footer-nav a:hover{color:var(--s)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;opacity:.5;flex-wrap:wrap;gap:8px}
+/* WhatsApp */
+.whatsapp-btn{position:fixed;bottom:28px;right:28px;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.4);z-index:999;transition:var(--t)}
+.whatsapp-btn:hover{transform:scale(1.12);box-shadow:0 10px 36px rgba(37,211,102,.5)}
+.whatsapp-btn svg{width:30px;height:30px;fill:#fff}
+/* Timeline */
+.timeline{position:relative;padding:20px 0}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:#8B1A1A30;transform:translateX(-50%)}
+.timeline-item{display:flex;justify-content:flex-end;padding-right:calc(50% + 30px);margin-bottom:40px;position:relative}
+.timeline-item:nth-child(even){justify-content:flex-start;padding-right:0;padding-left:calc(50% + 30px)}
+.timeline-dot{position:absolute;left:50%;top:20px;width:14px;height:14px;border-radius:50%;background:var(--p);transform:translateX(-50%);border:2px solid var(--bg)}
+.timeline-content{background:var(--card);border-radius:var(--r);padding:20px 24px;box-shadow:var(--sh);max-width:360px}
+.timeline-year{color:var(--p);font-weight:700;font-size:.88rem;margin-bottom:6px}
+.timeline-title{font-family:var(--fh);font-size:1.05rem;margin-bottom:8px}
+.timeline-text{color:#2C181088;font-size:.88rem;line-height:1.6}
+/* Responsive */
+@media(max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .nav-menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--card);flex-direction:column;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.12);gap:2px}
+  .nav-menu.open{display:flex}
+  .section{padding:56px 0}.section-sm{padding:36px 0}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .timeline::before{left:20px}.timeline-item,.timeline-item:nth-child(even){padding-right:0;padding-left:52px;justify-content:flex-start}
+  .timeline-dot{left:20px}
+  .pricing-card.featured{transform:none}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .hero-content h1{font-size:1.85rem}
+  .btn-group{flex-direction:column;align-items:flex-start}
+}</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="nav-brand">Siyah Beyaz Café</a>
+    <button class="hamburger" id="hamburger" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="index.html" class="nav-link">Ana Sayfa</a>
+      <a href="menu.html" class="nav-link active">Menü</a>
+      <a href="galeri.html" class="nav-link">Galeri</a>
+      <a href="iletisim.html" class="nav-link">İletişim</a>
+    </div>
+  </div>
+</nav>
+<main>
+```html
+<main>
+  <div class="hero hero-mini">
+    <div class="hero-bg" style="background-image:url('https://images.pexels.com/photos/30294335/pexels-photo-30294335.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <h1>Lezzetli Menümüz</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="text-center">
+        <nav class="btn-group">
+          <a href="#baslangiclar" class="btn btn-secondary">Başlangıçlar</a>
+          <a href="#corbalar" class="btn btn-secondary">Çorbalar</a>
+          <a href="#ana-yemekler" class="btn btn-secondary">Ana Yemekler</a>
+          <a href="#izgaralar" class="btn btn-secondary">Izgaralar</a>
+          <a href="#tatlilar" class="btn btn-secondary">Tatlılar</a>
+          <a href="#icecekler" class="btn btn-secondary">İçecekler</a>
+        </nav>
+      </div>
+
+      <div id="baslangiclar" class="section-light">
+        <h2 class="section-title">Başlangıçlar</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/17607975/pexels-photo-17607975.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Zeytinyağlı Yaprak Sarma</h3>
+              <p class="card-text">Geleneksel Türk mezesi. Kendi tarifimizle.</p>
+              <span class="card-price">35 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/14110993/pexels-photo-14110993.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Humus</h3>
+              <p class="card-text">Kremsi nohut ezmesi, lezizliğiyle öne çıkar.</p>
+              <span class="card-price">30 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/17593509/pexels-photo-17593509.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Acılı Ezme</h3>
+              <p class="card-text">Taze sebzelerle hazırlanmış, biraz acılı sos.</p>
+              <span class="card-price">25 TL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="corbalar" class="section-light">
+        <h2 class="section-title">Çorbalar</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/17315469/pexels-photo-17315469.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Mercimek Çorbası</h3>
+              <p class="card-text">Kırmızı mercimek, bolca limon ile.</p>
+              <span class="card-price">20 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/36242471/pexels-photo-36242471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Tavuk Suyu Çorbası</h3>
+              <p class="card-text">Vitamin deposu tavuk suyu ve sebzeler.</p>
+              <span class="card-price">22 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/18296012/pexels-photo-18296012.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Ezogelin Çorbası</h3>
+              <p class="card-text">Geleneksel tat, sağlık ve enerji dolu.</p>
+              <span class="card-price">24 TL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ana-yemekler" class="section-light">
+        <h2 class="section-title">Ana Yemekler</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/5769707/pexels-photo-5769707.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">İskender Kebap</h3>
+              <p class="card-text">Özel sosumuzla marine edilmiş dana eti.</p>
+              <span class="card-price">55 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/18759181/pexels-photo-18759181.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Mantı</h3>
+              <p class="card-text">Ev yapımı yoğurt ve sarımsak sos ile.</p>
+              <span class="card-price">45 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/11744259/pexels-photo-11744259.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Karnıyarık</h3>
+              <p class="card-text">Bolca etli, patlıcan dolması.</p>
+              <span class="card-price">50 TL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="izgaralar" class="section-light">
+        <h2 class="section-title">Izgaralar</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/30294335/pexels-photo-30294335.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Adana Kebap</h3>
+              <p class="card-text">Baharatlı, közlenmiş acı biber ile.</p>
+              <span class="card-price">65 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/17607975/pexels-photo-17607975.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Tavuk Şiş</h3>
+              <p class="card-text">Özel marinasyonlu tavuk ızgara.</p>
+              <span class="card-price">50 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/14110993/pexels-photo-14110993.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Lahmacun</h3>
+              <p class="card-text">Geleneksel kıymalı pizza, taze sebzelerle.</p>
+              <span class="card-price">40 TL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tatlilar" class="section-light">
+        <h2 class="section-title">Tatlılar</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/17593509/pexels-photo-17593509.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Baklava</h3>
+              <p class="card-text">Özel Antep fıstığı ve incecik hamur.</p>
+              <span class="card-price">35 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/17315469/pexels-photo-17315469.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Künefe</h3>
+              <p class="card-text">Şerbetli, peynirli tatlı, fırında.</p>
+              <span class="card-price">40 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/36242471/pexels-photo-36242471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Sütlaç</h3>
+              <p class="card-text">Kremamsı kıvamda, üstü hafif kızarmış.</p>
+              <span class="card-price">25 TL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="icecekler" class="section-light">
+        <h2 class="section-title">İçecekler</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/18296012/pexels-photo-18296012.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Çay</h3>
+              <p class="card-text">Geleneksel Türk çayı, taze demlenmiş.</p>
+              <span class="card-price">10 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/27163972/pexels-photo-27163972.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Türk Kahvesi</h3>
+              <p class="card-text">Özel çekirdeklerden hazırlanan, köpüklü kahve.</p>
+              <span class="card-price">15 TL</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img" style="background-image:url('https://images.pexels.com/photos/17760812/pexels-photo-17760812.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')"></div>
+            <div class="card-body">
+              <h3 class="card-title">Ayran</h3>
+              <p class="card-text">Yoğurttan yapılma, ferahlatıcı içecek.</p>
+              <span class="card-price">8 TL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-dark">
+    <div class="container text-center">
+      <h2 class="section-title">Bizi Ziyaret Edin</h2>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12040.0!2d28.979530!3d41.015137!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z!5e0!3m2!1str!2str!4v0" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</main>
+```
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Siyah Beyaz Café</div>
+        <p class="footer-desc">Profesyonel hizmetlerimizle yanınızdayız. Kalite, güven ve müşteri memnuniyeti odaklı çalışıyoruz.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Sayfalar</div>
+        <nav class="footer-nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="menu.html">Menü</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="iletisim.html">İletişim</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-heading">İletişim</div>
+        <nav class="footer-nav">
+          <a href="tel:+902121234567">📞 +90 (212) 123 45 67</a>
+          <a href="mailto:info@Siyah Beyaz Café.com">✉️ info@Siyah Beyaz Café.com</a>
+          <a href="iletisim.html">📍 İstanbul, Türkiye</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <strong>Siyah Beyaz Café</strong> — Tüm hakları saklıdır</span>
+      <span>Powered by AI Operator</span>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/905001234567" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.524 5.853L.072 23.928l6.208-1.438A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.881 0-3.648-.51-5.168-1.4l-.369-.219-3.684.852.886-3.607-.243-.38A9.936 9.936 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+<script>
+(function(){
+  var hbg=document.getElementById('hamburger'),menu=document.getElementById('navMenu');
+  if(hbg)hbg.addEventListener('click',function(){this.classList.toggle('active');menu.classList.toggle('open');});
+  window.addEventListener('scroll',function(){var n=document.getElementById('navbar');if(n)n.style.boxShadow=window.scrollY>60?'0 4px 20px rgba(0,0,0,.16)':'0 2px 12px rgba(0,0,0,.07)';});
+  document.querySelectorAll('.nav-link').forEach(function(l){l.addEventListener('click',function(){if(menu)menu.classList.remove('open');if(hbg)hbg.classList.remove('active');});});
+  document.querySelectorAll('.accordion-header').forEach(function(h){h.addEventListener('click',function(){var item=this.closest('.accordion-item'),body=item.querySelector('.accordion-body');item.classList.toggle('active');body.classList.toggle('open');});});
+})();
+</script>
+</body>
+</html>
